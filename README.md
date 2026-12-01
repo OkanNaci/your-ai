@@ -6,10 +6,10 @@ Your AI is a meeting workspace for creating a specialist assistant, preparing an
 
 | Version | Link | Availability |
 | --- | --- | --- |
-| Agent playground preview | [Open the PR #6 preview](https://your-b9kzjuyq6-okan-s-projects.vercel.app/) | Real text replies verified. Requires access through the owner's Vercel account. |
-| Current production demo | [Open the hosted workspace](https://your-ai-okannaci.vercel.app/) | Public sign-up and the existing meeting workspace. Agent model configuration and the latest release are pending. |
+| Live demo | [Open Your AI](https://your-ai-okannaci.vercel.app/) | Public sign-up, saved agents with real text replies, and the meeting workspace. |
+| Branch preview | [Open the PR #6 preview](https://your-b9kzjuyq6-okan-s-projects.vercel.app/) | Separate verification environment. Requires access through the owner's Vercel account. |
 
-The preview supports creating an agent, asking a question, and editing its instructions before asking again. Production release progress is tracked in [PR #6](https://github.com/OkanNaci/your-ai/pull/6). Merging the PR and publishing the hosted release are separate steps.
+The live demo supports creating an agent, asking a question, and editing its instructions before asking again. Create an account, open **Agents**, and select your agent's name to reach **Agent playground**. The PR #6 branch release is deployed to production; its Git review is tracked in [PR #6](https://github.com/OkanNaci/your-ai/pull/6).
 
 ![Completed interview prep meeting with its agenda and saved notes](docs/demo-meeting.png)
 
@@ -48,7 +48,7 @@ For this local setup, leave `DATABASE_URL` unset in your shell and environment f
 3. Choose **Start meeting**, write a decision or next step under **Meeting notes**, then choose **Finish meeting**.
 4. Reload the page to show that the notes were saved. Return to **Meetings** and filter by **Completed**.
 
-In the model-enabled preview, or after connecting a model locally, open **Agents → Interview Coach** and ask “How would you explain async/await in an interview?” in **Agent playground**. Use **Agent actions → Edit** to change its instructions, then ask another question. Try a second agent with a different role to compare the responses.
+In the live demo, or after connecting a model locally, open **Agents → Interview Coach** and ask “How would you explain async/await in an interview?” in **Agent playground**. Use **Agent actions → Edit** to change its instructions, then ask another question. Try a second agent with a different role to compare the responses.
 
 ## Text model setup
 
@@ -109,4 +109,4 @@ Set `YOUR_AI_TEST_TEXT_FIXTURE=1` when running the smoke test to exercise the sa
 
 Pull requests run `npm ci`, lint, and typecheck through GitHub Actions with Node.js 22. Browser smoke tests run separately. The fixture checks invalid questions, anonymous requests, cross-user access, provider errors, and recovery without consuming a hosted model allowance.
 
-The PR #6 preview was checked with real Cloudflare responses for two agents and an instruction edit. Its meeting create/start/finish flow and notes after reload also passed. These checks verify the preview release. Production acceptance follows deployment to the public demo address.
+The PR #6 preview was checked with real Cloudflare responses for two agents and an instruction edit. Its meeting create/start/finish flow and notes after reload also passed. On December 1, 2026, the same application release was deployed to the public demo address. Production checks passed for public sign-up, agent creation, a real Turkish JavaScript explanation, and a changed response after editing the saved instructions.

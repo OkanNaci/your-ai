@@ -55,7 +55,9 @@ try {
     await page.getByLabel("Name", { exact: true }).fill(name);
     await page.getByLabel("Instructions").fill(instructions);
     await page.getByRole("button", { name: "Create", exact: true }).click();
-    await page.getByRole("row", { name: new RegExp(name) }).click();
+    const link = page.getByRole("link", { name, exact: true });
+    await link.focus();
+    await page.keyboard.press("Enter");
   }
 
   const fixture = process.env.YOUR_AI_TEST_TEXT_FIXTURE === "1";
@@ -77,8 +79,36 @@ try {
     }
     await expectInstructions(first, "ALPHA");
     if (fixture) {
+      const id = new URL(page.url()).pathname.split("/").pop();
+      const calls = () => page.request.get(base + "/fixture-calls").then(response => response.json());
+      const before = await calls();
+      async function rejectAsk(request, question, code) {
+        const response = await request.post(base + "/api/trpc/agents.ask", { data: { id, question } });
+        const body = await response.json();
+        assert.equal(body.error.data.code, code);
+      }
+      await rejectAsk(page.request, " ", "BAD_REQUEST");
+      await rejectAsk(page.request, "x".repeat(2001), "BAD_REQUEST");
+      const other = await browser.newContext();
+      try {
+        await rejectAsk(other.request, "Hello", "UNAUTHORIZED");
+        const signup = await other.request.post(base + "/api/auth/sign-up/email", {
+          headers: { Origin: base },
+          data: { name: "Other User", email: "other@example.com", password: "synthetic-other-password" },
+        });
+        assert.ok(signup.ok(), "Second user signup must succeed");
+        await rejectAsk(other.request, "Hello", "NOT_FOUND");
+      } finally {
+        await other.close();
+      }
+      assert.equal(await calls(), before, "Rejected requests must not reach the provider");
       await ask("Test rate limit");
       await playground.getByRole("alert").filter({ hasText: "usage limit" }).waitFor();
+      for (const question of ["Test empty reply", "Test provider failure"]) {
+        await ask(question);
+        await playground.getByRole("alert").filter({ hasText: "could not answer" }).waitFor();
+        assert.ok(!(await playground.innerText()).includes("private provider details"));
+      }
       await expectInstructions(first, "ALPHA");
     }
     await page.getByRole("button", { name: "Agent actions" }).click();

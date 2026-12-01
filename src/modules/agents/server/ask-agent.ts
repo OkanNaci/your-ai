@@ -25,7 +25,7 @@ function textProvider(): { url: string; model: string; headers: Record<string, s
   }
   return {
     url: "https://api.cloudflare.com/client/v4/accounts/" + account + "/ai/v1/chat/completions",
-    model: "@cf/meta/llama-3.1-8b-instruct",
+    model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
   };
 }

@@ -59,7 +59,10 @@ export async function askAgent(instructions: string, question: string) {
     if (response.status === 429) {
       throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "The AI service is busy or has reached its usage limit. Try again later." });
     }
-    if (!response.ok) throw new Error("Text provider request failed");
+    if (!response.ok) {
+      console.error("Agent text provider request failed", { status: response.status });
+      throw new Error("Text provider request failed");
+    }
 
     const answer = chatResponse.parse(await response.json()).choices[0]?.message.content?.trim();
     if (!answer) throw new Error("The model returned no text");

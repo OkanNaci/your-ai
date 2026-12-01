@@ -4,6 +4,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import { GeneratedAvatar } from "@/components/generated-avatar";
 import { CornerDownRight, VideoIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.
 
@@ -20,9 +21,9 @@ export const columns: ColumnDef<AgentGetMany[number]>[] = [
               seed={row.original.name}
               className="size-6"
             />
-            <span className="font-semibold capitalize">
+            <Link href={`/agents/${row.original.id}`} onClick={(event) => event.stopPropagation()} className="font-semibold capitalize hover:underline focus-visible:outline focus-visible:outline-2">
               {row.original.name}
-            </span>
+            </Link>
           </div>
           <div className="flex items-center gap-2">
             <CornerDownRight className="size-3 text-muted-foreground" />

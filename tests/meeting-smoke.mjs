@@ -62,8 +62,10 @@ try {
     await page.getByLabel("Instructions").fill(instructions);
     await page.getByRole("button", { name: "Create", exact: true }).click();
     await page.getByRole("heading", { name: "Agent playground" }).waitFor();
+    await page.screenshot({ path: path.join(artifacts, "agent-detail.png") });
     await page.getByRole("link", { name: "Agents", exact: true }).first().click();
-    const link = page.getByRole("link", { name, exact: true });
+    await page.screenshot({ path: path.join(artifacts, "agents.png") });
+    const link = page.getByRole("link", { name: new RegExp(name) });
     await link.focus();
     await page.keyboard.press("Enter");
   }

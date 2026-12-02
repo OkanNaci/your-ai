@@ -58,7 +58,7 @@ export const AgentIdView = ({ agentId }: Props) => {
         initialValues={data}
       />
 
-      <div className="flex-1 min-w-0 bg-muted/30 py-6 px-4 md:px-8 flex flex-col gap-y-4">
+      <div className="mx-auto w-full max-w-6xl flex-1 min-w-0 py-8 px-4 md:px-8 flex flex-col gap-y-6">
         <AgentIdViewHeader
           agentId={agentId}
           agentName={data.name}
@@ -72,7 +72,7 @@ export const AgentIdView = ({ agentId }: Props) => {
               seed={data.name}
               className="size-10"
             />
-            <h2 className="text-xl font-medium">{data.name}</h2>
+            <h1 className="text-2xl font-semibold tracking-tight">{data.name}</h1>
           </div>
           <Badge
             variant="outline"
@@ -83,12 +83,13 @@ export const AgentIdView = ({ agentId }: Props) => {
             {data.meetingCount === 1 ? "meeting" : "meetings"}
           </Badge>
         </div>
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <AgentPlayground key={agentId} agentId={agentId} enabled={data.playgroundEnabled} />
-        <div className="flex flex-col gap-y-4">
-          <p className="text-lg font-medium">Instructions</p>
+        <div className="min-w-0 rounded-xl border bg-card p-6 space-y-4">
+          <h2 className="text-lg font-medium">Instructions</h2>
           <p className="text-muted-foreground whitespace-pre-wrap break-words">{data.instructions}</p>
         </div>
-
+        </div>
       </div>
     </>
   );

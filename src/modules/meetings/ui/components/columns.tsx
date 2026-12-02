@@ -1,5 +1,6 @@
 "use client";
 import { MeetingGetMany } from "@/modules/meetings/types";
+import Link from "next/link";
 import humanizeDuration from "humanize-duration";
 import {
   CircleCheck,
@@ -48,7 +49,7 @@ export const columns: ColumnDef<MeetingGetMany[number]>[] = [
     cell: ({ row }) => {
       return (
         <div className="flex flex-col gap-y-1">
-          <span className="font-semibold capitalize">{row.original.name}</span>
+          <Link href={`/meetings/${row.original.id}`} onClick={(event) => event.stopPropagation()} className="font-semibold hover:underline focus-visible:outline break-words">{row.original.name}</Link>
           <div className="flex items-center gap-x-2">
             <div className="flex min-w-0 items-center gap-1">
               <CornerDownRightIcon className="size-3 text-muted-foreground" />

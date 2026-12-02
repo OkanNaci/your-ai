@@ -21,13 +21,13 @@ export const columns: ColumnDef<AgentGetMany[number]>[] = [
               seed={row.original.name}
               className="size-6"
             />
-            <Link href={`/agents/${row.original.id}`} onClick={(event) => event.stopPropagation()} className="font-semibold capitalize hover:underline focus-visible:outline focus-visible:outline-2">
+            <Link href={`/agents/${row.original.id}`} onClick={(event) => event.stopPropagation()} className="font-semibold break-words hover:underline focus-visible:outline focus-visible:outline-2">
               {row.original.name}
             </Link>
           </div>
           <div className="flex items-center gap-2">
             <CornerDownRight className="size-3 text-muted-foreground" />
-            <span className="text-sm text-muted-foreground max-w-50px truncate capitalize ">
+            <span className="text-sm text-muted-foreground max-w-64 line-clamp-2 break-words ">
               {row.original.instructions}
             </span>
           </div>

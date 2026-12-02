@@ -50,7 +50,7 @@ export const MeetingForm = ({
     trpc.meetings.create.mutationOptions({
       onSuccess: async (data) => {
         await queryClient.invalidateQueries(
-          trpc.meetings.getMany.queryOptions({}),
+          trpc.meetings.getMany.queryFilter(),
         );
         if (initialValues?.id) {
           await queryClient.invalidateQueries(
@@ -69,7 +69,7 @@ export const MeetingForm = ({
       onSuccess: async (data) => {
 
         await queryClient.invalidateQueries(
-          trpc.meetings.getMany.queryOptions({}),
+          trpc.meetings.getMany.queryFilter(),
         );
         if (initialValues?.id) {
           await queryClient.invalidateQueries(

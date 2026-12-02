@@ -38,7 +38,7 @@ export const AgentIdViewHeader = ({
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
-            <BreadcrumbLink asChild className="font-medium text-xl">
+            <BreadcrumbLink asChild className="font-medium text-sm">
               <Link href="/agents">My Agents</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
@@ -48,7 +48,7 @@ export const AgentIdViewHeader = ({
           <BreadcrumbItem>
             <BreadcrumbLink
               asChild
-              className="font-medium text-xl text-foreground"
+              className="font-medium text-sm text-foreground"
             >
               <Link href={`/agents/${agentId}`}>{agentName}</Link>
             </BreadcrumbLink>

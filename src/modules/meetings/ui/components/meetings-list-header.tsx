@@ -26,7 +26,7 @@ export const MeetingsListHeader = () => {
   return (
     <>
       <NewMeetingDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
-      <div className="py-4 px-4 md:px-8 flex flex-col gap-y-4">
+      <div className="mx-auto w-full max-w-6xl py-6 px-4 md:px-8 flex flex-col gap-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-semibold tracking-tight">My Meetings</h1>
           <Button onClick={() => setIsDialogOpen(true)}>

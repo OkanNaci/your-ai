@@ -21,6 +21,7 @@ export const AgentsView = () => {
 
   return (
     <div className="flex-1 pb-4 px-4 md:px-8 flex flex-col gap-y-4 ">
+      {data.items.length > 0 && <>
       <DataTable
         data={data.items}
         columns={columns}
@@ -31,9 +32,10 @@ export const AgentsView = () => {
         totalPages={data.totalPages}
         onPageChange={(page) => setFilters({ page })}
       />
+      </>}
       {data.items.length === 0 && (
         <EmptyState
-          title="Create your first agent"
+          title={filters.search ? "No matching agents" : "Create your first agent"}
           description="Give your agent a role and instructions, then assign it to a meeting."
         />
       )}

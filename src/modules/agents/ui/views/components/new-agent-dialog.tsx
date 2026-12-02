@@ -1,10 +1,11 @@
 import { ResponsiveDialog } from "@/components/responsive-dialog";
 interface NewAgentDialogProps {
   open: boolean;
+  onCreated?: (id: string) => void;
   onOpenChange: (open: boolean) => void;
 }
 import { AgentForm } from "./agent-form";
-export const NewAgentDialog = ({ open, onOpenChange }: NewAgentDialogProps) => {
+export const NewAgentDialog = ({ open, onOpenChange, onCreated }: NewAgentDialogProps) => {
   return (
     <ResponsiveDialog
       title="New Agent"
@@ -13,8 +14,9 @@ export const NewAgentDialog = ({ open, onOpenChange }: NewAgentDialogProps) => {
       onOpenChange={onOpenChange}
     >
       <AgentForm
-        onSuccess={() => {
+        onSuccess={(id) => {
           onOpenChange(false);
+          if (id) onCreated?.(id);
         }}
         onCancel={() => {
           onOpenChange(false);

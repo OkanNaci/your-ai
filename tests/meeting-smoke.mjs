@@ -50,11 +50,19 @@ try {
   }
   await page.getByRole("button", { name: "Sign Up", exact: true }).click();
   await page.getByRole("link", { name: "Agents", exact: true }).click();
+  await page.goto(base + "/");
+  await page.getByRole("heading", { name: "Workspace", exact: true }).waitFor();
+  await page.getByRole("button", { name: "Create an agent", exact: true }).waitFor();
+  await page.getByRole("heading", { name: "Make room for your next idea." }).waitFor();
+  await page.screenshot({ path: path.join(artifacts, "home-empty.png") });
+  await page.goto(base + "/agents");
   async function openNewAgent(name, instructions) {
     await page.getByRole("button", { name: "New Agent" }).click();
     await page.getByLabel("Name", { exact: true }).fill(name);
     await page.getByLabel("Instructions").fill(instructions);
     await page.getByRole("button", { name: "Create", exact: true }).click();
+    await page.getByRole("heading", { name: "Agent playground" }).waitFor();
+    await page.getByRole("link", { name: "Agents", exact: true }).first().click();
     const link = page.getByRole("link", { name, exact: true });
     await link.focus();
     await page.keyboard.press("Enter");
@@ -149,7 +157,14 @@ try {
   await page.getByRole("option", { name: "completed", exact: true }).click();
   await page.waitForURL(url => url.searchParams.get("status") === "completed");
   await page.getByRole("row", { name: /Interview practice.*completed/i }).waitFor();
-  console.log("Meeting smoke test passed.");
+  await page.goto(base + "/");
+  await page.getByRole("link", { name: /Interview practice/ }).waitFor();
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Home must fit viewport");
+    await page.screenshot({ path: path.join(artifacts, "home-populated-" + width + ".png") });
+  }
+  console.log("Meeting and workspace smoke test passed.");
 } finally {
   await browser?.close();
   if (server && server.exitCode === null && server.signalCode === null) {

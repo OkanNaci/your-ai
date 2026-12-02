@@ -12,7 +12,7 @@ export function AgentPlayground({ agentId, enabled }: { agentId: string; enabled
   const reply = useMutation(trpc.agents.ask.mutationOptions());
 
   return (
-    <section className="space-y-4 rounded-lg border bg-card p-5">
+    <section className="space-y-4 rounded-xl border bg-card p-6">
       <h2 className="text-lg font-semibold">Agent playground</h2>
       {enabled ? (
         <>
@@ -22,7 +22,7 @@ export function AgentPlayground({ agentId, enabled }: { agentId: string; enabled
             if (prompt && !reply.isPending) reply.mutate({ id: agentId, question: prompt });
           }}>
             <label htmlFor="agent-question" className="block font-medium">Ask a question</label>
-            <Textarea id="agent-question" value={question} maxLength={2000}
+            <Textarea disabled={reply.isPending} rows={4} id="agent-question" value={question} maxLength={2000}
               onChange={(event) => setQuestion(event.target.value)}
               placeholder="What should we prepare before our next meeting?" />
             <Button disabled={reply.isPending || !question.trim()}>

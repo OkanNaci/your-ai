@@ -18,7 +18,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 interface AgentFormProps {
-  onSuccess?: () => void;
+  onSuccess?: (id?: string) => void;
   onCancel?: () => void;
   initialValues?: AgentGetOne;
 }
@@ -31,16 +31,16 @@ export const AgentForm = ({
   const queryClient = useQueryClient();
   const createAgent = useMutation(
     trpc.agents.create.mutationOptions({
-      onSuccess: async () => {
+      onSuccess: async (created) => {
         await queryClient.invalidateQueries(
-          trpc.agents.getMany.queryOptions({}),
+          trpc.agents.getMany.queryFilter(),
         );
         if (initialValues?.id) {
           await queryClient.invalidateQueries(
             trpc.agents.getOne.queryOptions({ id: initialValues.id }),
           );
         }
-        onSuccess?.();
+        onSuccess?.(created.id);
       },
       onError: (error) => {
         toast.error(error.message);
@@ -49,16 +49,16 @@ export const AgentForm = ({
   );
   const updateAgent = useMutation(
     trpc.agents.update.mutationOptions({
-      onSuccess: async () => {
+      onSuccess: async (created) => {
         await queryClient.invalidateQueries(
-          trpc.agents.getMany.queryOptions({}),
+          trpc.agents.getMany.queryFilter(),
         );
         if (initialValues?.id) {
           await queryClient.invalidateQueries(
             trpc.agents.getOne.queryOptions({ id: initialValues.id }),
           );
         }
-        onSuccess?.();
+        onSuccess?.(created.id);
       },
       onError: (error) => {
         toast.error(error.message);

@@ -23,6 +23,7 @@ export const MeetingsView = () => {
 
   return (
     <div className="flex-1 pb-4 px-4 md:px-8 flex flex-col gap-y-4 ">
+      {data.items.length > 0 && <>
       <DataTable
         onRowClick={(row) => router.push(`/meetings/${row.id}`)}
         data={data.items}
@@ -35,9 +36,10 @@ export const MeetingsView = () => {
           setFilters({ page });
         }}
       />
+      </>}
       {data.items.length === 0 && (
         <EmptyState
-          title="Create your first meeting"
+          title={filters.search || filters.status || filters.agentId ? "No matching meetings" : "Create your first meeting"}
           description="Choose an agent, write an agenda, and save your notes when the meeting ends."
         />
       )}
